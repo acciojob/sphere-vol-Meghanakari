@@ -1,15 +1,13 @@
-
-
 function volume_sphere() {
-    const radius = document.getElementById("radius").value;
-    const volume = document.getElementById("volume");
+    const radiusInput = document.getElementById('radius');
+    const volumeOutput = document.getElementById('volume');
 
-    const radiusValue = parseFloat(radius);
+    const radius = parseFloat(radiusInput.value);
 
-    if (isNaN(radiusValue) || radiusValue < 0) {
-        volume.value = "NaN";
+    if (isNaN(radius) || radius < 0) {
+        volumeOutput.value = 'NaN';
     } else {
-        const sphereVolume = (4/3) * Math.PI * Math.pow(radiusValue, 3);
-        volume.value = sphereVolume.toFixed(4);
+        const volume = (4/3) * Math.PI * Math.pow(radius, 3);
+        volumeOutput.value = volume.toFixed(4);
     }
 }
